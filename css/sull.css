@@ -1,0 +1,68 @@
+h1 {
+    text-align: center;
+    color: white;
+    background-color: rgb(173, 17, 17);
+}
+
+header {
+    background-color: rgba(235, 55, 1, 0.8);
+    height: 10%;
+    width: 100%;
+    display: flex;
+    padding: 2px;
+    margin-bottom: 2px;
+}
+
+.styl {
+    text-align: center;
+    color: #f3f3f3;
+    font-size: 16px;
+    background-color: rgb(124, 67, 29);
+    margin: 5px;
+    padding: 5px;
+}
+
+nav,
+a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.styl:hover {
+    border-radius: 8px;
+    transform: scale(1.1);
+}
+
+
+
+/*شريط  تمرير الصور*/
+/* عدّل القيم حسب حاجتك */
+img {
+    width: 90px;
+    height: 25px;
+}
+.slider{
+    --n: 5;          /* عدد الصور في المجموعة الأولى فقط */
+    --w: 500px;      /* عرض كل صورة/شريحة */
+    --h:460px;
+    --speed: 100s;    /* مدة الدورة: كل ما قلّ الرقم = أسرع */
+    overflow: hidden;
+  }
+  
+  .slide-track{
+    display: flex;
+    animation: scroll var(--speed) linear infinite; /* ← هذا السطر يشغّل الحركة */
+    will-change: transform;
+  }
+  
+  @keyframes scroll{
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(-0.5 * var(--w) * var(--n))); } /* مقدار التحريك */
+  }
+  
+  /* اختياري: إيقاف الحركة لمَن يفضّل تقليل الحركة */
+  @media (prefers-reduced-motion: reduce){
+    .slide-track{ animation: none; }
+}
